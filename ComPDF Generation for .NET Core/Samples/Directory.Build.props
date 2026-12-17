@@ -1,0 +1,43 @@
+﻿<Project>
+  <!--
+    Settings shared by every sample project in this directory.
+    Each sample only declares its own name and source file; the target framework, the license, the test files,
+    the native libraries and the SDK reference are added here.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The license is issued for this application ID, so every sample uses the same assembly name. -->
+    <AssemblyName>Samples_ComPDFKit</AssemblyName>
+    <AssemblyVersion>1.3.0</AssemblyVersion>
+    <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
+    <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
+    <SamplesRoot>$(MSBuildThisFileDirectory)</SamplesRoot>
+    <NativeLibraryDir>$(MSBuildThisFileDirectory)..\Lib\</NativeLibraryDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(SamplesRoot)Common\SampleHelper.cs" Link="Common\SampleHelper.cs" />
+
+    <Content Include="$(SamplesRoot)license_key_dotnet.xml" Condition="Exists('$(SamplesRoot)license_key_dotnet.xml')" Link="license_key_dotnet.xml" CopyToOutputDirectory="PreserveNewest" />
+
+    <!-- Copied as TestFile\... next to the executable; see SampleHelper.Input. -->
+    <Content Include="$(SamplesRoot)Resources\**\*" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(NativeLibraryDir)CPDFGenerationNative.dll" Link="CPDFGenerationNative.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(NativeLibraryDir)ComPDFKitNative.dll" Link="ComPDFKitNative.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ComPDFGeneration">
+      <HintPath>$(NativeLibraryDir)$(TargetFramework)\ComPDFGeneration.dll</HintPath>
+    </Reference>
+    <Reference Include="ComPDFKit.NET">
+      <HintPath>$(NativeLibraryDir)$(TargetFramework)\ComPDFKit.NET.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

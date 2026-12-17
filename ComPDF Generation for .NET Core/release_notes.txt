@@ -1,0 +1,90 @@
+*** Release Date: Dec 16, 2026 ***
+
+Version 2.0.0
+- Breaking Changes
+1. Redesigned the Layout API. Applications using the 1.x Layout API need to update their namespaces, document creation code, and element styling. See the CreateParagraph, CreateTable, and OutputAndPostProcess samples for migration examples.
+2. Replaced standalone Generation license verification with ComPDFKit PDF SDK Core license verification. Reference ComPDFKit.NET.dll alongside ComPDFGeneration.dll and deploy both ComPDFKitNative.dll and CPDFGenerationNative.dll. See Samples/Common/SampleHelper.cs for initialization.
+
+- New Features
+1. Added support for generating a CPDFDocument from HTML, email, or a Layout document. Applications can now merge pages, add watermarks, and edit document metadata before saving, without writing and reopening an intermediate PDF.
+2. Added CHtmlConverter.ConvertToElement to convert HTML fragments into editable Layout elements. Applications can inspect the element tree, replace content, and combine imported elements with elements created in C#.
+3. Added section breaks for changing page size and orientation within a document, footnotes with automatic numbering or custom markers, and internal links with named destinations. Dynamic fields can display the current page, total page count, section number, or page number of a link target.
+4. Added HTML conversion options for PDF bookmarks, CSS media type, character encoding, and custom resource loading through a callback.
+5. Added APIs to set, query, and remove Layout properties and distinguish values set directly on an element from inherited or default values.
+6. Added a dedicated .NET 10 build.
+
+- Improvements
+1. Expanded the sample suite from 8 to 17 projects, including a multipage invoice with repeating table headers, a linked table of contents, and PDF post-processing examples.
+2. Simplified Windows deployment by statically linking image and text processing dependencies into CPDFGenerationNative.dll.
+
+- Bug Fixes
+1. Fixed an issue where rendering an HTML template to a file could overwrite the existing file even if rendering failed. The destination file is now replaced only after rendering succeeds.
+
+*** Release Date: Nov 6, 2026 ***
+
+Version 1.4.1
+- Bug Fixes
+1. Fixed a crash when multiple threads converted HTML at the same time while sharing the same font provider. A single font provider can now be safely shared across concurrent conversions.
+2. Fixed fonts declared by @font-face being replaced by a system font with the same family name; @font-face fonts now take precedence.
+
+- Improvements
+1. Web fonts loaded through @font-face are now cached for the whole process, so the same font is no longer downloaded and loaded again for every conversion.
+
+Version 1.4.0
+- New Features
+1. Added automatic download of web fonts and style sheets from Google Fonts through @import, <link>, and @font-face, with every declared font weight applied. Only HTTPS requests to fonts.googleapis.com and fonts.gstatic.com are allowed, and email to PDF conversion never accesses the network.
+2. Added support for variable fonts, instantiating the wght axis according to font-weight.
+
+- Bug Fixes
+1. Fixed the CSS aspect-ratio property having no effect on <img> elements.
+2. Fixed non-base64 data:image URIs, such as data:image/svg+xml;utf8,%3Csvg..., not being displayed.
+3. Fixed SVG images being stretched when preserveAspectRatio was not specified, and vertical alignment values such as xMidYMid being ignored.
+4. Fixed an extra blank page generated between forced page breaks when the content slightly overflowed the next break.
+5. Fixed variable font instances being rendered with an additional synthetic bold.
+
+- Security
+1. Hardened TLS certificate validation for online license verification and remote font download, and removed affected certificate authorities from the built-in root certificates.
+
+*** Release Date: Oct 16, 2026 ***
+
+Version 1.3.0
+- New Features
+1. Added page margin configuration APIs for setting and reading the top, right, bottom, and left page margins.
+2. Added HTML header and footer options, including templates, base URI, title, URL, date, and page-number controls.
+3. Added email to PDF conversion for EML and Outlook MSG files, including HTML export, attachment and diagnostic access, conversion options, and page settings.
+
+*** Release Date: Feb 11, 2026 ***
+
+Version 1.0.0 
+- New Features
+PDF Generation Server-Side Feature Release:
+New HTML to PDF Generation Feature
+1. Supports defining HTML templates, compatible with commonly used HTML tags and CSS styles.
+2. Supports dynamically generating PDFs using HTML templates and JSON data.
+3. Supports dynamic insertion of text, images, and table data.
+4. Supports setting filling rules, such as conditional statements, loop statements, arithmetic operations, and common functions.
+5. Supports custom PDF page settings and fonts.
+
+New Layout API PDF Generation Feature
+1. Supports complete programmatic control to precisely control the position, size, and style of each element in the document.
+2. Supports rich element types including text, paragraphs, tables, lists, images, and separators.
+3. Supports flexible layout system with block-level elements, inline elements, and absolute positioning.
+4. Supports complete style system with reusable styles, box model, background, and fonts.
+5. Supports flowing layout with automatic pagination and content reflow, including table headers and footers repeating across multiple pages.
+6. Supports tree-structured document organization with intuitive hierarchical structure.
+
+This is the inaugural release of ComPDF Generation for .NET Core. This SDK is designed to help developers quickly integrate powerful PDF generation technology into applications for .NET Core and Java. Even developers with limited PDF knowledge can rapidly implement a PDF generator with just a few lines of code.
+
+The key highlights of this release include:
+
+HTML to PDF: Supports converting HTML strings, files, or streams into PDF documents.
+
+Template Rendering: Supports dynamically rendering HTML templates using JSON data and converting them into PDF documents.
+
+Customizable Configuration: Allows setting parameters like page size, base URI, fonts, etc.
+
+Layout API: Supports programmatically creating PDF documents with precise control over text, paragraphs, tables, lists, images, and separators using a tree-structured document model.
+
+Font Management: Supports using custom fonts and can integrate system fonts.
+
+For additional information, please consult the developer_guides_dotnetcore.pdf document located in the same folder as this file.

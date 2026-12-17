@@ -1,0 +1,3 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared settings, the SDK reference and the native libraries are in ..\Directory.Build.props. -->
+</Project>
