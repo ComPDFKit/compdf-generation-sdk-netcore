@@ -11,7 +11,7 @@
     <Nullable>enable</Nullable>
     <!-- The license is issued for this application ID, so every sample uses the same assembly name. -->
     <AssemblyName>Samples_ComPDFKit</AssemblyName>
-    <AssemblyVersion>1.3.0</AssemblyVersion>
+    <AssemblyVersion>2.0.0</AssemblyVersion>
     <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
     <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
     <SamplesRoot>$(MSBuildThisFileDirectory)</SamplesRoot>
@@ -30,6 +30,8 @@
   <ItemGroup>
     <None Include="$(NativeLibraryDir)CPDFGenerationNative.dll" Link="CPDFGenerationNative.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(NativeLibraryDir)ComPDFKitNative.dll" Link="ComPDFKitNative.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(NativeLibraryDir)CPDFGenerationNative.so" Link="CPDFGenerationNative.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(NativeLibraryDir)ComPDFKitNative.so" Link="ComPDFKitNative.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 
   <ItemGroup>
